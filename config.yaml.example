@@ -1,0 +1,38 @@
+# Copy this file to config.yaml and fill in your real values.
+# config.yaml is gitignored -- never commit your API key.
+
+flightaware:
+  # Get a free key at https://www.flightaware.com/aeroapi/
+  api_key: "YOUR_AEROAPI_KEY_HERE"
+
+  # IATA (TPA) or ICAO (KTPA) both work -- normalized internally.
+  airport_code: "TPA"
+
+  # How often to hit the API, in seconds. AeroAPI's free "Personal" tier
+  # has a limited monthly call allowance -- 60s is a safe default for
+  # a single airport with two calls (arrivals + departures) per poll.
+  poll_interval_seconds: 60
+
+  # Cap on how many flights are pulled into the display rotation per poll.
+  max_flights_tracked: 8
+
+matrix:
+  # Panel resolution. 32x64 is standard for a single P2.5/P3 64x32 panel.
+  rows: 32
+  cols: 64
+
+  # Bump these if you're chaining multiple panels together.
+  chain_length: 1
+  parallel: 1
+
+  # "adafruit-hat" is correct for the Adafruit RGB Matrix Bonnet.
+  hardware_mapping: "adafruit-hat"
+
+  # 0-100
+  brightness: 60
+
+app:
+  # "cycle" rotates through tracked flights; future modes (e.g. "alert")
+  # can be added in matrix_display.py.
+  display_mode: "cycle"
+  log_level: "INFO"

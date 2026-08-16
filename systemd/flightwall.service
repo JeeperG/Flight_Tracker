@@ -1,0 +1,27 @@
+# Install:
+#   sudo cp systemd/flightwall.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable flightwall.service
+#   sudo systemctl start flightwall.service
+#
+# Logs:
+#   journalctl -u flightwall.service -f
+#
+# NOTE: the RGB matrix library needs direct hardware/GPIO access, which is
+# why this runs as root. Update User= if you've set up a udev rule instead.
+
+[Unit]
+Description=TPA Flight Wall - FlightAware AeroAPI LED display
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/home/pi/flight-wall/src
+ExecStart=/usr/bin/python3 /home/pi/flight-wall/src/main.py
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

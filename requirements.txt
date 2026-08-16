@@ -1,0 +1,6 @@
+requests>=2.31.0
+PyYAML>=6.0
+
+# NOTE: rgbmatrix (the LED panel driver) is NOT installed via pip.
+# It's a native library built from source on the Pi itself.
+# See README.md "Hardware Setup" for the build steps.
